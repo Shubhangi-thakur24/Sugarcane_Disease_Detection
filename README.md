@@ -1,403 +1,549 @@
-# Sugarcane Disease Detection Using Deep Learning
+# Sugarcane Crop Disease Detection Using Transfer Learning
+
+\<p align="center">
+&#x20; \<img src="assets/logo.png" alt="Sugarcane Disease Detection" width="140"/>
+\</p>
+
+\<h1 align="center">Sugarcane Disease Detection\</h1>
+
+\<p align="center">
+&#x20; An AI-powered agricultural disease classification system using Deep Learning and ResNet50 Transfer Learning.
+\</p>
+
+\<p align="center">
+&#x20; \<a href="[https://sugarcane-disease-detection-lptv.onrender.com/](https://sugarcane-disease-detection-lptv.onrender.com/)">
+&#x20;   \<img src="[https://img.shields.io/badge/Live%20Application-Visit%20Now-2E8B57?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/Live%20Application-Visit%20Now-2E8B57?style=for-the-badge\&logo=streamlit\&logoColor=white)" alt="Live Application"/>
+&#x20; \</a>
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>
+&#x20; \<img src="[https://img.shields.io/badge/TensorFlow-2.19.0-orange?style=for-the-badge&logo=tensorflow&logoColor=white](https://img.shields.io/badge/TensorFlow-2.19.0-orange?style=for-the-badge\&logo=tensorflow\&logoColor=white)" alt="TensorFlow"/>
+&#x20; \<img src="[https://img.shields.io/badge/ResNet50-Transfer%20Learning-red?style=for-the-badge](https://img.shields.io/badge/ResNet50-Transfer%20Learning-red?style=for-the-badge)" alt="ResNet50"/>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Domain-Agricultural%20AI-green](https://img.shields.io/badge/Domain-Agricultural%20AI-green)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Task-Multiclass%20Classification-blue](https://img.shields.io/badge/Task-Multiclass%20Classification-blue)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Interface-Streamlit-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Interface-Streamlit-FF4B4B?logo=streamlit\&logoColor=white)"/>
+\</p>
+
+---
 
 ## Project Overview
 
-Sugarcane is one of the most important commercial crops, but its production can be affected by several leaf diseases. Identifying these diseases at an early stage is important for protecting crop health, reducing losses, and improving agricultural productivity.
+Sugarcane is one of the most economically significant commercial crops. However, its productivity is affected by several leaf diseases that can spread rapidly and cause substantial agricultural losses.
 
-**Sugarcane Disease Detection** is a deep learning-based image classification project that identifies sugarcane leaf diseases from images. The system uses a ResNet50-based convolutional neural network (CNN) to analyze leaf images and classify them into five categories.
+**Sugarcane Disease Detection** is a deep learning-based computer vision project designed to automatically identify sugarcane leaf diseases from digital images.
 
-The project also includes a web application built using Streamlit, allowing users to upload a sugarcane leaf image and receive a predicted disease category.
+The system leverages **ResNet50 with Transfer Learning**, using a two-phase training strategy consisting of feature extraction and fine-tuning. The trained model classifies sugarcane leaf images into five categories.
 
-The main objective is to make disease identification more accessible through computer vision and deep learning.
+The project also incorporates Grad-CAM-based visual explanations and a Streamlit web application for interactive image-based disease classification.
 
-## Live Application
+### Live Application
 
-Try the deployed application:
+**Try the deployed application:**
 
 [Open Sugarcane Disease Detection Application](https://sugarcane-disease-detection-lptv.onrender.com/)
 
-## Project Objectives
+### Key Highlights
 
-- Develop an automated sugarcane leaf disease classification system.
-- Apply deep learning and computer vision techniques to agricultural images.
-- Classify sugarcane leaves into five different categories.
-- Build an easy-to-use web interface using Streamlit.
-- Explore how AI can support early disease identification in agriculture.
+- ResNet50-based deep learning architecture.
+- Five-class sugarcane leaf classification.
+- Two-phase transfer learning and fine-tuning.
+- Image augmentation and regularization.
+- Grad-CAM-based model interpretability.
+- Test-Time Augmentation (TTA).
+- Classification metrics and confusion matrix analysis.
+- Streamlit-based web application.
 
-## Diseases and Categories
-
-The model is designed to classify sugarcane leaf images into the following five categories:
-
-| Category | Description |
-|---|---|
-| Healthy | Sugarcane leaves without visible disease symptoms. |
-| Mosaic | A disease category associated with mosaic-like patterns on leaves. |
-| Red Rot | A major sugarcane disease associated with red rot symptoms. |
-| Rust | A disease category associated with rust-like symptoms on leaves. |
-| Yellow | A disease category associated with yellowing symptoms. |
-
-### Dataset Sample Images
-
-The following images can be added to showcase examples from each category.
-
-| Healthy | Mosaic |
-|---|---|
-| ![Healthy Leaf](assets/dataset/healthy.jpg) | ![Mosaic Leaf](assets/dataset/mosaic.jpg) |
-
-| Red Rot | Rust |
-|---|---|
-| ![Red Rot Leaf](assets/dataset/redrot.jpg) | ![Rust Leaf](assets/dataset/rust.jpg) |
-
-| Yellow |
-|---|
-| ![Yellow Leaf](assets/dataset/yellow.jpg) |
-
-*Note: Add the corresponding original dataset images to the `assets/dataset/` directory for these images to appear.*
-
-## Dataset Information
-
-The project uses the **Sugarcane Leaf Disease Dataset**, available on Mendeley Data.
-
-**Dataset Details:**
-
-- Dataset Name: Sugarcane Leaf Disease Dataset
-- Total Images: 2,569
-- Number of Categories: 5
-- Image Format: JPG
-- Image Type: RGB
-- Collection Method: Manually collected smartphone images
-- Collection Location: Maharashtra, India
-- Published: 19 August 2022
-- Version: 1
-- Contributors: Swapnil Daphal and Sanjay Koli
-- Institution: Savitribai Phule Pune University
-- License: CC BY 4.0
-
-**Dataset Categories:**
-
-1. Healthy
-2. Mosaic
-3. Redrot
-4. Rust
-5. Yellow
-
-**Dataset Source:**
-
-https://data.mendeley.com/datasets/9424skmnrk/1
-
-**DOI:** https://doi.org/10.17632/9424skmnrk.1
-
-The dataset contains RGB images with varying image dimensions. These images provide the visual information required for training and evaluating the classification model.
+---
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Primary programming language |
-| TensorFlow | Deep learning framework |
-| Keras | Model development and inference |
-| ResNet50 | Image classification architecture |
-| NumPy | Numerical operations and array processing |
-| Streamlit | Web application development |
-| OpenCV / PIL | Image processing |
-| Jupyter Notebook | Model development and experimentation |
-| Git and GitHub | Version control and project hosting |
+\<p align="center">
+&#x20; \<img src="[https://skillicons.dev/icons?i=python,tensorflow,opencv,numpy,pandas,git,github,vscode](https://skillicons.dev/icons?i=python,tensorflow,opencv,numpy,pandas,git,github,vscode)" alt="Technology Stack" />
+\</p>
+
+| Technology       | Purpose                               |
+| ---------------- | ------------------------------------- |
+| Python           | Primary programming language          |
+| TensorFlow       | Deep learning framework               |
+| Keras            | Neural network development            |
+| ResNet50         | Transfer learning architecture        |
+| NumPy            | Numerical computation                 |
+| Pandas           | Dataset processing                    |
+| OpenCV           | Image processing                      |
+| Matplotlib       | Training and evaluation visualization |
+| Seaborn          | Statistical visualization             |
+| Scikit-learn     | Model evaluation metrics              |
+| Streamlit        | Interactive web application           |
+| Jupyter Notebook | Model experimentation                 |
+| Git & GitHub     | Version control                       |
+
+---
+
+## Disease Classification
+
+The trained classification model supports five sugarcane leaf categories.
+
+| Disease Category | Description                                                |
+| ---------------- | ---------------------------------------------------------- |
+| Healthy          | Leaves without visible disease symptoms                    |
+| Mosaic           | Irregular light-green and dark-green mosaic patterns       |
+| Red Rot          | Disease-associated reddish discoloration and tissue damage |
+| Rust             | Orange-brown pustules appearing on leaf surfaces           |
+| Yellow           | Yellowing and chlorotic patterns on leaf blades            |
+
+### Dataset Sample Images
+
+The following images are loaded directly from the repository.
+
+\<table>   \<tr>     \<th>Healthy\</th>     \<th>Mosaic\</th>     \<th>Red Rot\</th>   \</tr>   \<tr>     \<td>\<img src="assets/dataset/healthy.jpg" alt="Healthy Sugarcane Leaf" width="220"/>\</td>     \<td>\<img src="assets/dataset/mosaic.jpg" alt="Mosaic Sugarcane Leaf" width="220"/>\</td>     \<td>\<img src="assets/dataset/redrot.jpg" alt="Red Rot Sugarcane Leaf" width="220"/>\</td>   \</tr>   \<tr>     \<th>Rust\</th>     \<th>Yellow\</th>     \<th> \</th>   \</tr>   \<tr>     \<td>\<img src="assets/dataset/rust.jpg" alt="Rust Sugarcane Leaf" width="220"/>\</td>     \<td>\<img src="assets/dataset/yellow\.jpg" alt="Yellow Sugarcane Leaf" width="220"/>\</td>     \<td>\</td>   \</tr> \</table>
+
+---
+
+## Dataset Information
+
+The project uses the **Sugarcane Leaf Disease Dataset**, published on Mendeley Data.
+
+| Dataset Attribute   | Information                      |
+| ------------------- | -------------------------------- |
+| Dataset Name        | Sugarcane Leaf Disease Dataset   |
+| Total Images        | 2,569                            |
+| Number of Classes   | 5                                |
+| Image Format        | JPG                              |
+| Image Type          | RGB                              |
+| Collection Method   | Smartphone image collection      |
+| Collection Location | Maharashtra, India               |
+| Contributors        | Swapnil Daphal and Sanjay Koli   |
+| Institution         | Savitribai Phule Pune University |
+| Publication Date    | 19 August 2022                   |
+| License             | CC BY 4.0                        |
+
+**Original Dataset:**
+[https://data.mendeley.com/datasets/9424skmnrk/1](https://data.mendeley.com/datasets/9424skmnrk/1)
+
+**DOI:**
+[https://doi.org/10.17632/9424skmnrk.1](https://doi.org/10.17632/9424skmnrk.1)
+
+### Dataset Splitting
+
+The dataset is divided into three subsets:
+
+| Dataset    | Percentage | Purpose                      |
+| ---------- | ---------: | ---------------------------- |
+| Training   |        70% | Model learning               |
+| Validation |        15% | Hyperparameter tuning        |
+| Testing    |        15% | Independent model evaluation |
+
+---
 
 ## Model Architecture
 
-The project uses **ResNet50**, a deep convolutional neural network architecture designed for image recognition and classification tasks.
+The project utilizes **ResNet50**, a 50-layer convolutional neural network based on residual learning.
 
-ResNet50 uses residual connections, which help information and gradients flow through deeper network layers. This makes it useful for learning complex visual patterns from images.
+ResNet50 introduces shortcut connections that enable information and gradients to propagate through deeper network layers, improving optimization and feature learning.
 
-### Working Process
+### Transfer Learning Strategy
 
-The overall workflow of the system is:
+The implementation follows two training phases.
 
-1. Input Image: The user uploads a sugarcane leaf image.
-2. Image Preprocessing: The uploaded image is prepared for model inference.
-3. Feature Extraction: The ResNet50-based network extracts relevant visual features.
-4. Classification: The trained model predicts the most likely disease category.
-5. Prediction Output: The application displays the predicted category to the user.
+**Phase 1: Feature Extraction**
 
-### Model Workflow
+- Load ResNet50 with ImageNet-pretrained weights.
+- Remove the original classification head.
+- Freeze the convolutional backbone.
+- Train custom classification layers.
+- Optimize the classifier using Adam.
 
-![Model Architecture](assets/model_architecture.png)
+**Phase 2: Fine-Tuning**
 
-*Add the model architecture or workflow diagram at `assets/model_architecture.png`.*
+- Unfreeze the final 30 layers of ResNet50.
+- Use a reduced learning rate of 0.00001.
+- Fine-tune deeper feature representations.
+- Apply EarlyStopping.
+- Apply ReduceLROnPlateau.
+- Save the best-performing model using ModelCheckpoint.
 
-## Model Performance and Evaluation
+### Custom Classification Head
 
-Evaluating a classification model is important for understanding how reliably it identifies different sugarcane leaf categories.
+| Layer         | Configuration          |
+| ------------- | ---------------------- |
+| Base Model    | ResNet50               |
+| Pooling       | GlobalAveragePooling2D |
+| Dense Layer 1 | 512 neurons, ReLU      |
+| Dropout       | 0.4                    |
+| Dense Layer 2 | 256 neurons, ReLU      |
+| Dropout       | 0.3                    |
+| Output Layer  | 5 neurons, Softmax     |
 
-The model should be evaluated using an independent test dataset that was not used during training.
+### Model Architecture Diagram
 
-The following metrics can be used to measure classification performance.
+\<img src="assets/model_architecture.png" alt="ResNet50 Model Architecture" width="100%"/>
 
-### 1. Accuracy
+---
 
-Accuracy measures the proportion of correctly classified samples among all evaluated samples.
+## Model Workflow
 
-**Formula:**
+The complete pipeline follows these stages:
 
-Accuracy = (TP + TN) / (TP + TN + FP + FN)
+1. Dataset acquisition and class labeling.
+2. Image cleaning and preprocessing.
+3. Image resizing to 224 × 224 × 3.
+4. Image normalization and augmentation.
+5. Train, validation, and test splitting.
+6. ResNet50 feature extraction.
+7. Two-phase transfer learning.
+8. Model evaluation and performance analysis.
+9. Grad-CAM visualization.
+10. Deployment through Streamlit.
 
-### 2. Precision
+\<img src="assets/model_workflow\.png" alt="Sugarcane Disease Detection Workflow" width="100%"/>
 
-Precision measures how many samples predicted as a particular class actually belong to that class.
+### Image Preprocessing
 
-**Formula:**
+Images are standardized before being passed to the neural network.
 
-Precision = TP / (TP + FP)
+- Image resizing: 224 × 224 pixels.
+- RGB image representation.
+- Normalization compatible with the ResNet50 preprocessing pipeline.
+- Removal of corrupted and unsuitable samples.
+- Duplicate and label-quality checks.
 
-### 3. Recall
+### Data Augmentation
 
-Recall measures how many actual samples belonging to a particular class are correctly identified.
+The following transformations are used to improve model generalization:
 
-**Formula:**
+| Augmentation       | Configuration |
+| ------------------ | ------------- |
+| Rotation           | ±25°          |
+| Horizontal Flip    | Enabled       |
+| Zoom               | ±20%          |
+| Brightness         | 0.8–1.2       |
+| Width/Height Shift | ±10%          |
+| Shearing           | 0.15          |
 
-Recall = TP / (TP + FN)
+---
 
-### 4. F1-Score
+## Model Evaluation
 
-The F1-score is the harmonic mean of precision and recall. It provides a balanced evaluation of both metrics.
+The model is evaluated using standard multiclass classification metrics.
 
-**Formula:**
+### Evaluation Metrics
 
-F1-Score = 2 × (Precision × Recall) / (Precision + Recall)
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Confusion Matrix
+- ROC-AUC
+- Class-wise performance
 
-### 5. Confusion Matrix
+### Accuracy
 
-A confusion matrix compares actual class labels with predicted class labels. It helps identify correctly classified and incorrectly classified images across all five categories.
+Accuracy measures the proportion of correctly classified samples.
 
-For a five-class classification problem, the confusion matrix contains five rows and five columns.
+`Accuracy = Correct Predictions / Total Predictions`
 
-### Understanding the Variables
+### Precision
 
-| Variable | Meaning |
-|---|---|
-| TP | True Positive |
-| TN | True Negative |
-| FP | False Positive |
-| FN | False Negative |
+Precision measures the proportion of correctly predicted positive samples.
 
-For multiclass classification, these values are calculated for each class using a one-vs-rest approach.
+`Precision = TP / (TP + FP)`
 
-### Model Performance Results
+### Recall
 
-| Evaluation Metric | Result |
-|---|---|
-| Accuracy | To be updated |
-| Macro Precision | To be updated |
-| Macro Recall | To be updated |
-| Macro F1-Score | To be updated |
+Recall measures the proportion of actual positive samples correctly identified.
 
-*Important: The actual metric values must be calculated using the trained model and independent test data. Do not treat placeholder values as measured results.*
+`Recall = TP / (TP + FN)`
 
-### Performance Visualization
+### F1-Score
 
-Add the following evaluation images after generating them from the model:
+The harmonic mean of precision and recall.
 
-**Confusion Matrix**
+`F1 = 2 × (Precision × Recall) / (Precision + Recall)`
 
-![Confusion Matrix](assets/confusion_matrix.png)
+### Classification Report
 
-**Training and Validation Accuracy**
+The following results are the class-wise figures reported in the project experiments. They should be reconciled with the final saved test-set evaluation before being treated as the definitive model benchmark.
 
-![Accuracy Graph](assets/accuracy_graph.png)
+| Class   | Precision | Recall | F1-Score |
+| ------- | --------: | -----: | -------: |
+| Healthy |      1.00 |   0.99 |     0.99 |
+| Mosaic  |      0.99 |   0.99 |     0.99 |
+| Red Rot |      1.00 |   1.00 |     1.00 |
+| Rust    |      1.00 |   0.99 |     0.99 |
+| Yellow  |      0.97 |   1.00 |     0.99 |
 
-**Training and Validation Loss**
+### Confusion Matrix
 
-![Loss Graph](assets/loss_graph.png)
+\<img src="assets/confusion_matrix.png" alt="Sugarcane Disease Detection Confusion Matrix" width="750"/>
 
-*The above images are optional until the corresponding evaluation plots are generated.*
+### Training and Validation Accuracy
+
+\<img src="assets/accuracy_graph.png" alt="Training and Validation Accuracy" width="750"/>
+
+### Training and Validation Loss
+
+\<img src="assets/loss_graph.png" alt="Training and Validation Loss" width="750"/>
+
+### ROC-AUC Curve
+
+\<img src="assets/roc_curve.png" alt="Multiclass ROC AUC Curve" width="750"/>
+
+---
+
+## Explainable AI Using Grad-CAM
+
+To improve the interpretability of the deep learning model, the project incorporates **Gradient-weighted Class Activation Mapping (Grad-CAM)**.
+
+Grad-CAM generates heatmaps that highlight image regions contributing to a particular classification.
+
+This helps visualize whether the model is focusing on meaningful leaf characteristics, such as:
+
+- Mosaic-like discoloration.
+- Rust-associated pustules.
+- Yellow chlorotic regions.
+- Disease-associated texture patterns.
+
+### Grad-CAM Visualization
+
+\<img src="assets/gradcam_visualization.png" alt="Grad-CAM Visualization" width="100%"/>
+
+Grad-CAM provides visual explanations of model predictions. These heatmaps indicate model attention and should not be interpreted as definitive biological localization of an infection.
+
+---
+
+## Test-Time Augmentation (TTA)
+
+Test-Time Augmentation improves prediction stability by evaluating multiple transformed versions of an input image.
+
+The model generates predictions for multiple augmented views and averages their probability distributions.
+
+`Final Prediction = Average of Augmented Predictions`
+
+This technique can help reduce prediction sensitivity to variations in:
+
+- Image orientation.
+- Brightness.
+- Camera angle.
+- Minor image transformations.
+
+---
+
+## Streamlit Web Application
+
+The trained model is integrated into a Streamlit-based web application.
+
+### Application Features
+
+- Upload sugarcane leaf images.
+- Automatic image preprocessing.
+- Real-time disease classification.
+- Predicted disease category.
+- Prediction confidence visualization.
+- Disease information and suggested actions.
+- Prediction history.
+- Analytics dashboard.
+- Optional Grad-CAM visualization.
+
+### Application Screenshots
+
+**Dashboard**
+
+\<img src="assets/dashboard.png" alt="Sugarcane Disease Detection Dashboard" width="100%"/>
+
+**Disease Detection Interface**
+
+\<img src="assets/disease_detection.png" alt="Sugarcane Disease Detection Interface" width="100%"/>
+
+**Prediction Results**
+
+\<img src="assets/prediction_result.png" alt="Sugarcane Disease Prediction Results" width="100%"/>
+
+---
 
 ## Project Structure
-
-The repository is organized as follows:
 
 ```text
 Sugarcane_Disease_Detection/
 │
 ├── .streamlit/
+│   └── config.toml
+│
+├── assets/
+│   ├── logo.png
+│   ├── model_architecture.png
+│   ├── model_workflow.png
+│   ├── accuracy_graph.png
+│   ├── loss_graph.png
+│   ├── confusion_matrix.png
+│   ├── roc_curve.png
+│   ├── gradcam_visualization.png
+│   ├── dashboard.png
+│   ├── disease_detection.png
+│   ├── prediction_result.png
+│   │
+│   └── dataset/
+│       ├── healthy.jpg
+│       ├── mosaic.jpg
+│       ├── redrot.jpg
+│       ├── rust.jpg
+│       └── yellow.jpg
 │
 ├── Sugarcane_Disease_Detection.ipynb
-│
 ├── app.py
-│
 ├── labels.npy
-│
 ├── resnet50_sugarcane_leaf_model.keras
-│
 ├── requirements.txt
-│
 ├── README.md
-│
 ├── LICENSE
-│
-├── .gitignore
-│
-└── assets/
-    ├── model_architecture.png
-    ├── confusion_matrix.png
-    ├── accuracy_graph.png
-    ├── loss_graph.png
-    │
-    └── dataset/
-        ├── healthy.jpg
-        ├── mosaic.jpg
-        ├── redrot.jpg
-        ├── rust.jpg
-        └── yellow.jpg
+└── .gitignore
 ```
 
-*The `assets/` directory and its image files should be added to the repository if they do not already exist.*
+---
 
 ## Installation and Setup
 
-Follow these steps to run the project locally.
-
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Shubhangi-thakur24/Sugarcane_Disease_Detection.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Sugarcane_Disease_Detection
 ```
 
-### Step 3: Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment.
+### 4. Activate the Environment
 
-**Windows:**
+**Windows**
 
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux / macOS:**
+**Linux / macOS**
 
 ```bash
 source venv/bin/activate
 ```
 
-### Step 4: Install Dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Run the Application
+### 6. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser. If it does not open automatically, visit:
+The application will be available at:
 
 ```text
 http://localhost:8501
 ```
 
-## How to Use the Application
+---
 
-1. Open the deployed application or run it locally.
-2. Upload an image of a sugarcane leaf.
-3. Allow the application to process the uploaded image.
-4. View the predicted disease category.
-5. Use the prediction as an initial indication for further inspection.
+## Model Files
 
-## Model File
-
-The trained model is included in the repository:
-
-```text
-resnet50_sugarcane_leaf_model.keras
-```
-
-The class-label information is stored in:
-
-```text
-labels.npy
-```
-
-These files are used by the application for loading the trained model and interpreting its output.
-
-## Applications
-
-This project demonstrates how deep learning can be applied to agricultural image classification.
-
-Potential applications include:
-
-- Early identification of sugarcane leaf disease symptoms.
-- Agricultural image classification.
-- AI-assisted crop monitoring.
-- Research and experimentation in precision agriculture.
-- Development of accessible agricultural support tools.
-
-The system is intended as a preliminary image-based classification tool, not a replacement for expert agricultural diagnosis.
-
-## Limitations
-
-- Model predictions depend on the quality of uploaded images.
-- Different lighting conditions and backgrounds may affect prediction quality.
-- Similar visual symptoms across disease categories can cause misclassification.
-- Performance on images from environments outside the training dataset may differ.
-- Predictions should be verified by agricultural experts before making crop-treatment decisions.
-
-## Future Improvements
-
-The project can be enhanced through the following improvements:
-
-- Increase dataset diversity with images collected from different agricultural environments.
-- Improve model performance through hyperparameter tuning and additional experimentation.
-- Add class-wise performance analysis.
-- Integrate explainable AI techniques to make predictions easier to interpret.
-- Develop a mobile-friendly interface.
-- Add multilingual support for farmers.
-- Explore real-time disease detection using a mobile camera.
-- Provide expert-reviewed guidance for disease management.
-
-## Contribution
-
-Contributions, suggestions, and improvements are welcome.
-
-If you would like to contribute:
-
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Commit your changes.
-5. Submit a pull request.
-
-## Author
-
-**Project Repository:**  
-https://github.com/Shubhangi-thakur24/Sugarcane_Disease_Detection
-
-## Acknowledgements
-
-We acknowledge the contributors of the Sugarcane Leaf Disease Dataset published on Mendeley Data:
-
-Swapnil Daphal and Sanjay Koli.
-
-We also acknowledge the open-source communities behind TensorFlow, Keras, Python, Streamlit, and other technologies used in this project.
-
-## License
-
-The source-code license is specified in the repository's `LICENSE` file.
-
-The dataset is published under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. Please refer to the original dataset page for attribution and usage requirements.
-
-Dataset: https://doi.org/10.17632/9424skmnrk.1
+| File                                  | Description                                 |
+| ------------------------------------- | ------------------------------------------- |
+| `resnet50_sugarcane_leaf_model.keras` | Trained ResNet50 classification model       |
+| `labels.npy`                          | Class label mapping                         |
+| `Sugarcane_Disease_Detection.ipynb`   | Model training and experimentation notebook |
+| `app.py`                              | Streamlit application                       |
 
 ---
 
-**Sugarcane Disease Detection** demonstrates the application of deep learning and computer vision to agricultural challenges, with the aim of making image-based disease identification more accessible.
+## Limitations
+
+- Prediction performance depends on image quality.
+- Visually similar disease symptoms can cause classification errors.
+- Environmental variations may affect generalization.
+- The model supports only five predefined classes.
+- Predictions are image-based and do not replace expert agricultural diagnosis.
+
+---
+
+## Future Scope
+
+Potential improvements include:
+
+1. Expanding the dataset with additional field images.
+2. Supporting additional sugarcane diseases.
+3. Implementing disease severity estimation.
+4. Developing a mobile application with TensorFlow Lite.
+5. Integrating IoT-based agricultural monitoring.
+6. Adding multilingual and voice-enabled interaction.
+7. Exploring segmentation models for disease localization.
+8. Developing cloud-based model monitoring and continuous learning.
+
+---
+
+## Applications
+
+- AI-assisted sugarcane crop monitoring.
+- Agricultural disease classification.
+- Early identification of visible leaf symptoms.
+- Precision agriculture research.
+- Computer vision-based agricultural applications.
+- Decision-support tools for farmers and agricultural researchers.
+
+**Important:** This system provides preliminary image-based classification and should not replace confirmation from qualified agricultural experts.
+
+---
+
+## References
+
+1. He, K., Zhang, X., Ren, S., and Sun, J. (2016). Deep Residual Learning for Image Recognition. CVPR.
+2. Mohanty, S. P., Hughes, D. P., and Salathé, M. (2016). Using Deep Learning for Image-Based Plant Disease Detection. Frontiers in Plant Science.
+3. Selvaraju, R. R. et al. (2017). Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization. ICCV.
+4. Kamilaris, A., and Prenafeta-Boldú, F. X. (2018). Deep Learning in Agriculture: A Survey. Computers and Electronics in Agriculture.
+5. Krizhevsky, A., Sutskever, I., and Hinton, G. E. (2012). ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS.
+6. TensorFlow Documentation: [https://www.tensorflow.org/](https://www.tensorflow.org/)
+7. Keras Documentation: [https://keras.io/](https://keras.io/)
+8. Streamlit Documentation: [https://docs.streamlit.io/](https://docs.streamlit.io/)
+9. Scikit-learn Documentation: [https://scikit-learn.org/](https://scikit-learn.org/)
+10. Sugarcane Leaf Disease Dataset: [https://doi.org/10.17632/9424skmnrk.1](https://doi.org/10.17632/9424skmnrk.1)
+
+---
+
+## Author
+
+**Shubhangi Thakur**
+
+B.Tech – Computer Science and Engineering
+Specialization: Artificial Intelligence and Machine Learning
+
+- GitHub: [https://github.com/Shubhangi-thakur24](https://github.com/Shubhangi-thakur24)
+- LinkedIn: [https://linkedin.com/in/shubhangi-thakur2404](https://linkedin.com/in/shubhangi-thakur2404)
+
+**Project Contributors**
+
+- Shubhangi Thakur — 2023BTHCSE018
+- Aditya Thakur — 2023BTHCSE004
+
+**Project Supervisor:** Mrs. Shivangee Nagar
+Assistant Professor, Jagran School of Engineering
+
+**Institution:**
+Jagran Lakecity University, Bhopal, Madhya Pradesh, India.
+
+---
+
+\<p align="center">
+&#x20; \<b>Sugarcane Disease Detection Using Transfer Learning\</b>
+&#x20; \<br/>
+&#x20; Applying Deep Learning and Computer Vision to Agricultural Challenges.
+\</p>
